@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { QuizQuestion, QuizState, QuizStateType } from './types';
+import { QuizQuestion, QuizState, QuizStateType } from './types.ts';
 
 const QUESTIONS: QuizQuestion[] = [
   {
