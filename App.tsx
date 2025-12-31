@@ -216,18 +216,17 @@ export default function App() {
     }
   }, [step]);
 
-  // Se por algum motivo as questões não carregarem ou o índice estourar
   if (step === QuizState.QUESTIONS && !currentQuestion) {
     return <div className="min-h-screen bg-black flex items-center justify-center text-white">Carregando diagnóstico...</div>;
   }
 
   return (
-    <div className={`min-h-screen flex flex-col items-center p-4 relative overflow-x-hidden ${step === QuizState.SALES ? 'bg-white' : 'bg-black justify-center'}`}>
+    <div className={`min-h-screen flex flex-col items-center p-4 relative ${step === QuizState.SALES ? 'bg-white' : 'bg-black justify-center'}`}>
       
-      {/* Background for Quiz Steps */}
+      {/* Background for Quiz Steps - FIXED for performance and no-flicker scroll */}
       {step !== QuizState.SALES && (
         <div 
-          className="absolute inset-0 z-0 transition-all duration-1000 ease-in-out opacity-20 scale-110 blur-sm"
+          className="fixed inset-0 z-0 transition-all duration-1000 ease-in-out opacity-20 scale-110 blur-sm pointer-events-none"
           style={{ 
             backgroundImage: `url(${step === QuizState.QUESTIONS && currentQuestionIdx === 1 ? currentQuestion.placeholderImage : 'https://images.unsplash.com/photo-1579154235820-043306560867?q=80&w=1200&auto=format&fit=crop'})`,
             backgroundSize: 'cover',
@@ -292,7 +291,6 @@ export default function App() {
               </p>
             )}
 
-            {/* Imagem mostrada apenas na segunda pergunta (índice 1) */}
             {currentQuestionIdx === 1 && currentQuestion.placeholderImage && (
               <div className="w-full h-auto max-h-[350px] rounded-2xl overflow-hidden mb-6 shadow-md border-2 border-gray-100 bg-white">
                 <img 
