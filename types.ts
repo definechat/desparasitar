@@ -13,10 +13,12 @@ export interface QuizQuestion {
   placeholderImage: string;
 }
 
-export enum QuizState {
-  START = 'START',
-  QUESTIONS = 'QUESTIONS',
-  LOADING = 'LOADING',
-  RESULT = 'RESULT',
-  SALES = 'SALES'
-}
+export const QuizState = {
+  START: 'START',
+  QUESTIONS: 'QUESTIONS',
+  LOADING: 'LOADING',
+  RESULT: 'RESULT',
+  SALES: 'SALES'
+} as const;
+
+export type QuizStateType = typeof QuizState[keyof typeof QuizState];
